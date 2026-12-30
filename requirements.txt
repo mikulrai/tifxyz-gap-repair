@@ -1,0 +1,5 @@
+numpy>=1.26
+scipy>=1.11
+tifffile>=2024.2
+imagecodecs>=2024.1
+torch>=2.3

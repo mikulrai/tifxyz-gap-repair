@@ -1,0 +1,32 @@
+RULE for the run of the tool on the verified patches of PHerc. Paris 4 (October 2026 release)
+Written 30 Dec 2026, before any fill of this run was made or compared with anything. What had been looked at before: the number, size and place of the holes, and how many holes have a second patch on the same sheet. An earlier study of ours had listed 447 of these holes and compared earlier versions with neighbouring patches on 117 of them; that result is known to exist, was not opened for this rule, and the networks were not changed after it.
+
+RUN   The released command as it stands (repair.py propose, method auto, scan PHercParis4, CT level 2 of volume 20260411134726, all other settings default) on every one of the 680 patches with an enclosed hole of at most 7 x 7 (8-connected, the tool's own definition; 1,751 holes). Every hole is filled or refused; all reasons are counted. A patch the tool stops on is counted as refused with the message.
+
+CHECK 1, main check: a second patch.   For each hole with two whole rings, another verified patch counts as the truth when (all from the visible ring of the hole, never from a fill)
+ - every point of the ring one step outside the hole box is within 2.5 voxels (24 um) of its surface, and the sheet has the same direction there (cosine at least 0.8 for the middle ring point),
+ - it has no missing point in that area,
+ - fewer than a quarter of the ring points are the very same points (else it is a copy, and its middle may be somebody's own fill; copies are reported apart),
+ - of several such patches the one closest on the ring is taken.
+ Score of a hole: mean distance of the filled points to the surface (triangles) of the second patch, in um (9.6 um per voxel). Compared on the same holes:
+   ours; Tifxyz Infill (the start of our fill); smooth interpolation = thin plate through the visible points of the 11 x 11 window; SheetPatch 97f541e; PlyStitch 41c5944. A tool that refuses or gives no result counts with the Infill fill, and the holes it accepts are also reported alone.
+ MAIN NUMBER: mean over the holes that ours filled, that have such a second patch, and that lie more than 320 voxels from every place used to train the Paris 4 networks or to choose their mixture. Ours against thin plate and against Infill, with a 95 % range from resampling cubes of 512 voxels (4,000 times, seed 1), and the number of holes where ours is closer.
+ Then the same for all holes with a second patch, for those near training or choice places, by size (up to 4 points, 5 to 12, more), and the largest losses. RMS over all points is reported too.
+ If ours is not better than thin plate and Infill on the main number, the README says so in the same place.
+ To show what the check can resolve: the ring points themselves have some distance to the second patch; that value is given beside it.
+
+CHECK 2: the team's m7 surface prediction (surface-m7-L2-th0.2).   For every filled point the distance to the nearest predicted surface voxel (0 when inside, 10 when none is within 10 voxels), for the same methods and for the ring points. All filled holes. Weaker, because the prediction does not know which sheet is meant.
+
+CHECK 3: by eye.   24 fills drawn by lot from all filled holes (numpy default_rng(24).choice without replacement on the list sorted by patch and place). For each: CT along the surface and an XY section. Marked good / unclear / bad. The marks are by the same agent that ran the tool, and that is said.
+
+RELEASE   Every patch with at least one fill, as a tifxyz with the original points untouched, a mask of the new points and the list. Fills that the check shows to be more than 3 voxels (29 um) from the second patch are marked in the list, not hidden. Nothing is taken out for being bad unless the README says so with the number.
+Saved Wed 30 Dec 2026 04:31:25 AM PST
+Added before any fill was made or compared, after counting the second patches: 306 of 1,126 holes with two whole rings have one; none shares points with the first patch, but the rings lie only 0.29 voxels apart (median). Many second patches may therefore be the same trace on another grid, and their middle may be somebody's own fill. So the result is also given apart for second patches whose ring distance is more than 0.5 voxel on average (clearly another trace) and for the closer ones.
+Saved Wed 30 Dec 2026 04:35:22 AM PST
+Added after the run, before any fill was compared with a second patch, with the prediction or with another tool (only the counts of fills and refusals and the size of our own moves had been seen): the released command filled 373 holes in 324 patches and refused 1,364 of the 1,751 enclosed holes; one patch with 14 holes stopped it (extra file generations.tif). 664 were refused only because of mask.tif. In all 268 of these patches that have a mask.tif, that file is 0 exactly at the missing points and 255 at every visible point, so it says nothing beyond "missing". The tool therefore gets an option (--fill-masked): mask.tif no longer excludes a hole when only the missing points themselves are masked; a masked point that has coordinates still excludes. New points become 255 in the new mask. Nothing else changes, the networks and all other limits stay. SECOND RUN: the same patches with this option.
+ The main number and all other checks use the fills of both runs together (the second run contains the first; this is checked). The first 373 are also reported alone.
+Saved Wed 30 Dec 2026 04:44:17 AM PST
+Outcome of the second run, planned but not made: the 664 holes would all still be refused, because the points of these 268 patches are about 10 voxels apart (15 to 25 is what the networks were tested on; 641 holes) or the 11 x 11 window is not whole (23). The option would add no fill, so it was taken out again and the tool stays as released. All checks therefore use the first run, 373 fills. Still nothing had been compared.
+Saved Wed 30 Dec 2026 04:46:20 AM PST
+Correction of two counts after the comparison: the extra file stopped a patch with 15 enclosed holes, not 14, and 1,363 were refused by the program, not 1,364 (373 + 1,363 + 15 = 1,751). Two holes had first been counted as refused by SheetPatch and PlyStitch because a CT block that the public volume does not store was missing for them; it was then read as zeros, as the format says, and PlyStitch accepted one of the two. The networks, the rule and our own fills did not change.
+Saved Wed 30 Dec 2026 05:50:53 AM PST

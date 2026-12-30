@@ -1,0 +1,8 @@
+{
+ "repo": "parallaxintel-a11y/tifxyz-infill",
+ "ref": "42ba181626a1da8702aebc1f02a1c8fbaac1fa4c",
+ "files": {
+  "src/tifxyz_infill/core.py": "e2beabd06c05cf6d9090fd69c1a25705407e552fd2627abce44e5304436e5408"
+ },
+ "prefix": ""
+}

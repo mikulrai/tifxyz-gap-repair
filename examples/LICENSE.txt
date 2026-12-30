@@ -1,0 +1,12 @@
+The files in this folder are partly the work of others.
+
+ct.npz: CT of the Herculaneum scrolls from the Vesuvius Challenge, CC BY-NC 4.0
+(https://creativecommons.org/licenses/by-nc/4.0/). Changed: cut to the blocks around
+one gap, and everything more than about 20 voxels from the surface set to 0. The address of each scan is in expected.json. The pictures in ../images show
+the same kind of CT under the same licence.
+
+surface.tifxyz and "traced_xyz" in expected.json: cut from the ATLAS-15k traces, MIT
+(https://huggingface.co/datasets/Qualzz20/ATLAS-15k). Changed: every tenth point kept
+and the 3 x 3 points of the gap removed from the surface.
+
+"stored_fill_xyz" in expected.json is our own output, MIT, see ../LICENSE.
